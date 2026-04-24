@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;600&display=swap');
+
 html,
 body,
 #app {
@@ -160,4 +162,251 @@ button:disabled {
 
 .animate-\[bounce_0\.5s_ease-out\] {
     animation: bounce 0.5s ease-out;
+}
+
+/* ─── Space Galaxy Glow Theme ─────────────────────────────────────────────── */
+
+:root {
+    --galaxy-bg-deep:   #050a1a;
+    --galaxy-bg-mid:    #0d1b3e;
+    --galaxy-cyan:      #00e5ff;
+    --galaxy-violet:    #b936f5;
+    --galaxy-ice:       #7df9ff;
+    --galaxy-text:      #e0f7ff;
+    --galaxy-muted:     #8ab4cc;
+    --galaxy-card-bg:   rgba(13, 27, 62, 0.75);
+    --galaxy-card-border: rgba(0, 229, 255, 0.25);
+}
+
+/* Full-page dark canvas */
+.galaxy-bg {
+    background: radial-gradient(ellipse at 60% 10%, #1a0b3a 0%, var(--galaxy-bg-mid) 40%, var(--galaxy-bg-deep) 100%);
+    min-height: 100%;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Exo 2', system-ui, sans-serif;
+}
+
+/* Layered star fields - consolidated to reduce gradient count */
+.stars-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 60%, rgba(200,230,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 30%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 80%, rgba(190,220,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 50%, rgba(200,230,255,0.7) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 30% 75%, rgba(125,249,255,0.6) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 85% 10%, rgba(185, 54, 245, 0.5) 0%, transparent 100%);
+    animation: stars-drift 60s linear infinite;
+}
+
+.stars-layer--mid {
+    background-image:
+        radial-gradient(1px 1px at 5%  40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 55%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 25%, rgba(200,230,255,0.4) 0%, transparent 100%);
+    animation: stars-drift 90s linear infinite reverse;
+}
+
+.stars-layer--far {
+    background-image:
+        radial-gradient(1px 1px at 18% 35%, rgba(200,230,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 58%  5%, rgba(190,220,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 93% 60%, rgba(200,230,255,0.3) 0%, transparent 100%);
+    animation: stars-drift 120s linear infinite;
+}
+
+@keyframes stars-drift {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-40px); }
+}
+
+/* Content wrapper with entrance animation */
+.galaxy-content {
+    position: relative;
+    z-index: 1;
+    animation: galaxy-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes galaxy-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Logo orb */
+.galaxy-logo {
+    animation: galaxy-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.05s;
+}
+
+.galaxy-orb {
+    display: inline-block;
+    font-size: 2.5rem;
+    color: var(--galaxy-cyan);
+    text-shadow: 0 0 12px var(--galaxy-cyan), 0 0 30px var(--galaxy-cyan), 0 0 60px rgba(0,229,255,0.4);
+    animation: orb-pulse 3s ease-in-out infinite;
+}
+
+@keyframes orb-pulse {
+    0%, 100% { text-shadow: 0 0 12px var(--galaxy-cyan), 0 0 30px var(--galaxy-cyan), 0 0 60px rgba(0,229,255,0.4); }
+    50%       { text-shadow: 0 0 18px var(--galaxy-cyan), 0 0 50px var(--galaxy-cyan), 0 0 90px rgba(0,229,255,0.6), 0 0 120px rgba(185,54,245,0.3); }
+}
+
+/* Title */
+.galaxy-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    letter-spacing: 0.06em;
+    color: var(--galaxy-text);
+    text-shadow:
+        0 0 10px var(--galaxy-cyan),
+        0 0 30px rgba(0, 229, 255, 0.5),
+        0 0 60px rgba(0, 229, 255, 0.2);
+    line-height: 1.1;
+    animation: galaxy-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.1s;
+}
+
+/* Subtitle */
+.galaxy-subtitle {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 300;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--galaxy-muted);
+    animation: galaxy-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.2s;
+}
+
+/* Glass card */
+.galaxy-card {
+    background: var(--galaxy-card-bg);
+    border: 1px solid var(--galaxy-card-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow:
+        0 0 0 1px rgba(0,229,255,0.08),
+        0 8px 32px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+    animation: galaxy-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.3s;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+    .galaxy-card {
+        backdrop-filter: blur(8px);
+    }
+}
+
+.galaxy-card-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--galaxy-cyan);
+    text-shadow: 0 0 8px rgba(0,229,255,0.6);
+}
+
+.galaxy-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.galaxy-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--galaxy-text);
+    opacity: 0.85;
+    line-height: 1.4;
+}
+
+.galaxy-bullet {
+    color: var(--galaxy-violet);
+    text-shadow: 0 0 6px var(--galaxy-violet);
+    flex-shrink: 0;
+    font-size: 0.7rem;
+}
+
+/* CTA Button */
+.galaxy-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 1rem 2rem;
+    border-radius: 0.625rem;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #0057b8 0%, #0091d4 50%, #00b4d8 100%);
+    box-shadow:
+        0 0 0 1px rgba(0,229,255,0.4),
+        0 0 20px rgba(0,180,216,0.4),
+        0 0 40px rgba(0,229,255,0.15),
+        0 4px 16px rgba(0,0,0,0.5);
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    animation: galaxy-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.45s;
+}
+
+.galaxy-btn:active {
+    transform: scale(0.97);
+    box-shadow:
+        0 0 0 1px rgba(0,229,255,0.6),
+        0 0 30px rgba(0,229,255,0.5),
+        0 2px 8px rgba(0,0,0,0.5);
+}
+
+.galaxy-btn-text {
+    position: relative;
+    z-index: 1;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(125,249,255,0.7);
+}
+
+.galaxy-btn-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(125,249,255,0.15) 0%, transparent 60%);
+    animation: btn-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes btn-shimmer {
+    0%, 100% { opacity: 0.6; transform: translateX(-20%); }
+    50%       { opacity: 1;   transform: translateX(20%); }
+}
+
+/* Footer hint */
+.galaxy-footer {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--galaxy-muted);
+    opacity: 0.6;
+    animation: galaxy-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.55s;
 }
