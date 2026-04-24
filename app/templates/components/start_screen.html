@@ -1,15 +1,16 @@
 <div id="game-container">
 <div class="flex flex-col items-center justify-center min-h-full p-6 bg-gray-50">
     <div class="text-center max-w-sm">
-        <h1 class="text-4xl font-bold text-gray-900 mb-2">Soc Ops</h1>
-        <p class="text-lg text-gray-600 mb-8">Social Bingo</p>
+        <div class="mb-2" style="font-size: 2.8rem; line-height: 1; filter: drop-shadow(0 0 16px oklch(65% 0.32 295 / 0.7));">✦</div>
+        <h1 class="font-orbitron text-4xl font-bold text-glow mb-2">Soc Ops</h1>
+        <p class="text-lg mb-8" style="color: var(--space-dim);">Social Bingo — find your constellation</p>
 
-        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mb-8">
-            <h2 class="font-semibold text-gray-800 mb-3">How to play</h2>
-            <ul class="text-left text-gray-600 text-sm space-y-2">
-                <li>• Find people who match the questions</li>
-                <li>• Tap a square when you find a match</li>
-                <li>• Get 5 in a row to win!</li>
+        <div class="space-card rounded-lg p-6 mb-8">
+            <h2 class="font-semibold mb-3" style="color: var(--space-text);">How to play</h2>
+            <ul class="text-left text-sm space-y-2" style="color: var(--space-dim);">
+                <li>✦ Find people who match the questions</li>
+                <li>✦ Tap a square when you find a match</li>
+                <li>✦ Get 5 in a row to complete a line!</li>
             </ul>
         </div>
 
@@ -17,8 +18,8 @@
             hx-post="/start"
             hx-target="#game-container"
             hx-swap="outerHTML"
-            class="w-full bg-accent text-white font-semibold py-4 px-8 rounded-lg text-lg active:bg-accent-light transition-colors">
-            Start Game
+            class="w-full btn-nebula font-semibold py-4 px-8 rounded-lg text-lg">
+            Launch Game
         </button>
     </div>
 </div>
