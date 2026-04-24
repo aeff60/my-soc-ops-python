@@ -1,8 +1,19 @@
 🌐 [Português (BR)](README.pt_BR.md) | [Español](README.es.md)
 
-# Soc Ops
+# ✦ Soc Ops
 
 Social Bingo game for in-person mixers. Find people who match the questions and get 5 in a row!
+
+---
+
+## ✅ Development Checklist
+
+Before committing any changes:
+
+- [ ] `uv run ruff check .` passes with no errors
+- [ ] `uv run pytest` passes
+- [ ] Code follows Python conventions (snake_case, type hints)
+- [ ] No unused variables or imports
 
 ---
 
@@ -23,3 +34,7 @@ Social Bingo game for in-person mixers. Find people who match the questions and 
 ## 🚀 Getting Started
 
 Head to **[Part 00: Overview](https://copilot-dev-days.github.io/agent-lab-python/step.html?step=00-overview)** for prerequisites and setup instructions.
+
+```bash
+uv run uvicorn app.main:app --reload --port 8000
+```
